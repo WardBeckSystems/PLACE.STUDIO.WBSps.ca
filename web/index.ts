@@ -34,16 +34,18 @@ export const STUDIO: Place = {
   toWorld: (x, y) => [x * W * 0.92, 0.3 + y * (D - 0.6)],
   fromWorld: (X, Z) => [X / (W * 0.92), (Z - 0.3) / (D - 0.6)],
   speakers: (f) => FRONTS[f].map(([n, x, ch]) => [n, x * W, -0.45, -1.1, ch]),
-  drawFloor: ({ g, poly, P, c, dpr }: Draw) => {
-    // the back wall and its panels, the side walls, the ceiling's edge
-    poly([[-W, 0, D], [W, 0, D], [W, H, D], [-W, H, D]], c.drop);
-    for (let i = 0; i < 6; i++) {
-      const x0 = -W + 0.5 + i * ((2 * W - 1) / 6), x1 = x0 + (2 * W - 1) / 6 - 0.25;
-      poly([[x0, 0.9, D], [x1, 0.9, D], [x1, 2.5, D], [x0, 2.5, D]], c.seat, c.board);
+  drawFloor: ({ g, poly, P, c, dpr, eye }: Draw) => {
+    // the walls the camera is inside of: the back wall and its panels, the side walls and theirs
+    if (eye[2] < D) {
+      poly([[-W, 0, D], [W, 0, D], [W, H, D], [-W, H, D]], c.drop);
+      for (let i = 0; i < 6; i++) {
+        const x0 = -W + 0.5 + i * ((2 * W - 1) / 6), x1 = x0 + (2 * W - 1) / 6 - 0.25;
+        poly([[x0, 0.9, D], [x1, 0.9, D], [x1, 2.5, D], [x0, 2.5, D]], c.seat, c.board);
+      }
     }
-    poly([[-W, 0, 0], [-W, 0, D], [-W, H, D], [-W, H, 0]], c.edge);
-    poly([[W, 0, 0], [W, 0, D], [W, H, D], [W, H, 0]], c.edge);
-    for (const s of [-1, 1]) for (let z = 1; z < D; z += 1.6) poly([[s * W, 0.9, z], [s * W, 0.9, z + 1.1], [s * W, 2.4, z + 1.1], [s * W, 2.4, z]], c.seat, c.board);
+    const sides = [-1, 1].filter((s) => s * eye[0] < W);
+    for (const s of sides) poly([[s * W, 0, 0], [s * W, 0, D], [s * W, H, D], [s * W, H, 0]], c.edge);
+    for (const s of sides) for (let z = 1; z < D; z += 1.6) poly([[s * W, 0.9, z], [s * W, 0.9, z + 1.1], [s * W, 2.4, z + 1.1], [s * W, 2.4, z]], c.seat, c.board);
     // the wood floor, its boards running away from the glass, the rug under the band
     poly([[-W, 0, 0], [W, 0, 0], [W, 0, D], [-W, 0, D]], c.floor);
     g.strokeStyle = c.board; g.lineWidth = dpr; g.beginPath();
