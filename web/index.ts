@@ -8,7 +8,7 @@
  *                             room, the room all round (4.0 / 5.1: the surrounds carry it)
  *   how tall it stands        how loud (flat = OFF … +10 dB)
  *
- * The TAP mixes (Stage.WBSps.ca/rust/venues, /api/studio) to wbs-studio-mix. The rack, the faces and the hand are the venue kit
+ * The TAP mixes (PLACE.STAGE.WBSps.ca/rust/venues, /api/studio) to wbs-studio-mix. The rack, the faces and the hand are the venue kit
  * (src/modules/venue): this is the place.
  */
 
