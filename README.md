@@ -10,7 +10,7 @@ seen through the control room glass: its wood floor, the panels on its walls, th
 
 The rack is ten modules: the STUDIO eight wide (M456), the POSITION picked (M456B) and the MASTER (M477).
 `web/index.ts` is the place; the rack, faces and hand are the XTM's venue kit (`src/modules/venue`). The Audio Tap
-mixes (`apps/venues`, `/api/studio`: a small room reverb, four damped combs and two all-passes a side) to
+mixes ([Stage.WBSps.ca](https://github.com/WardBeckSystems/Stage.WBSps.ca) `rust/venues`, `/api/studio`: a small room reverb, four damped combs and two all-passes a side) to
 `wbs-studio-mix`, with its own AES67 transmitter.
 
 Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
