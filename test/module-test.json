@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"view": "studio", "minModules": 3, "models": ["M456", "M456B", "M477"]}
+  ],
+  "api": [
+    {"path": "/api/studio", "keys": ["venue", "pick", "positions", "master"]}
+  ]
+}
