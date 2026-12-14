@@ -16,9 +16,9 @@
  * Why a separate file: each place is its own module repo. Used by: src/app.ts (StudioView).
  */
 
-import { PlaceView } from '../../src/modules/venue/view';
-import type { Place, V3, Draw } from '../../src/modules/venue/set';
-import type { Format } from '../../src/modules/venue/client';
+import { PlaceView } from '../../../../src/modules/venue/view';
+import type { Place, V3, Draw } from '../../../../src/modules/venue/set';
+import type { Format } from '../../../../src/modules/venue/client';
 
 /** The half width, depth and height of the room, metres. */
 const W = 5, D = 6, H = 3.2;
