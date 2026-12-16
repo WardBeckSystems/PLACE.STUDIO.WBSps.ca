@@ -8,8 +8,8 @@ seen through the control room glass: its wood floor, the panels on its walls, th
 | Where a position stands | Across is left … right on the front speakers. How far from the glass (from the mics) is how much of the **room** is heard with it: close it is dry, at the back wall it is in the room. The room is all round: in 4.0 and 5.1 the surrounds carry it. |
 | How tall it stands | How loud: flat = OFF … +10 dB. |
 
-The rack is ten modules: the STUDIO eight wide (M456), the POSITION picked (M456B) and the MASTER (M477).
-`web/index.ts` is the place; the rack, faces and hand are the XTM's venue kit (`src/modules/venue`). The Audio Tap
+The bucket is ten modules: the STUDIO eight wide (M456), the POSITION picked (M456B) and the MASTER (M477).
+`web/index.ts` is the place; the bucket, faces and hand are the XTM's venue kit (`src/modules/venue`). The Audio Tap
 mixes ([PLACE.STAGE.WBSps.ca](https://github.com/WardBeckSystems/PLACE.STAGE.WBSps.ca) `rust/venues`, `/api/studio`: a small room reverb, four damped combs and two all-passes a side) to
 `wbs-studio-mix`, with its own AES67 transmitter.
 
