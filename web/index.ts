@@ -33,14 +33,14 @@ const FRONTS: Record<Format, [string, number, number][]> = {
 
 /** The STUDIO place. Why: the venue kit draws and pans from it. */
 export const STUDIO: Place = {
-  key: 'studio', name: 'STUDIO', camY: 2.6, z0: 4.2, hmax: 2.0, r: 0.3, format0: '2.0',
+  key: 'studio', name: 'STUDIO', cameraHeight: 2.6, cameraDepth: 4.2, hmax: 2.0, radius: 0.3, format0: '2.0',
   fit: [[-HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, 0], [-HALF_WIDTH, HEIGHT, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH], [0, -0.9, -1.2]],
   home: (positionIndex) => { for (const [panDepth, acrossList] of ROWS) { if (positionIndex < acrossList.length) return [acrossList[positionIndex], panDepth]; positionIndex -= acrossList.length; } return [0, 0.5]; },
   clamp: (panAcross, panDepth) => [Math.max(-1, Math.min(1, panAcross)), Math.max(0, Math.min(1, panDepth))],
   toWorld: (panAcross, panDepth) => [panAcross * HALF_WIDTH * 0.92, 0.3 + panDepth * (DEPTH - 0.6)],
   fromWorld: (worldAcross, worldDepth) => [worldAcross / (HALF_WIDTH * 0.92), (worldDepth - 0.3) / (DEPTH - 0.6)],
   speakers: (format) => FRONTS[format].map(([speakerName, speakerAcross, channel]) => [speakerName, speakerAcross * HALF_WIDTH, -0.45, -1.1, channel]),
-  drawFloor: ({ g: context, poly: polygon, P: project, c: colours, dpr: devicePixelRatio, eye }: Draw) => {
+  drawFloor: ({ context: context, polygon: polygon, project: project, colours: colours, pixelRatio: devicePixelRatio, eye }: Draw) => {
     // The walls around the camera: the back wall and its panels, the side walls and their panels.
     if (eye[2] < DEPTH) {
       polygon([[-HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH], [-HALF_WIDTH, HEIGHT, DEPTH]], colours.drop);
@@ -59,7 +59,7 @@ export const STUDIO: Place = {
     context.stroke();
     polygon([[-HALF_WIDTH * 0.6, 0.01, 2.2], [HALF_WIDTH * 0.6, 0.01, 2.2], [HALF_WIDTH * 0.6, 0.01, 5.2], [-HALF_WIDTH * 0.6, 0.01, 5.2]], 'rgba(120,40,30,0.35)');
   },
-  drawOver: ({ g: context, c: colours, dpr: devicePixelRatio }: Draw, width: number, height: number) => {
+  drawOver: ({ context: context, colours: colours, pixelRatio: devicePixelRatio }: Draw, width: number, height: number) => {
     // The glass of the control room: its frame, and a sheen across it.
     const frame = Math.max(6 * devicePixelRatio, Math.min(width, height) * 0.035);
     context.save();
